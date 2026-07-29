@@ -3,7 +3,7 @@ name: Scheduled Playwright Run
 on:
   schedule:
     - cron: '30 3 * * 1-5'   # 9:00 AM IST, Mon–Fri
-    - cron: '30 13 * * 1-5'  # 7:00 PM IST, Mon–Fri
+    - cron: '16 14 * * 1-5'  # 7:00 PM IST, Mon–Fri
   workflow_dispatch: {}
 
 jobs:
