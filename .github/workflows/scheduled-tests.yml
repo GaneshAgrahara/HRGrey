@@ -1,34 +1,24 @@
 name: Scheduled Playwright Run
-
 on:
-  schedule:
-    - cron: '23 16 * * 1-5'   # 9:00 AM IST, Mon–Fri
-    - cron: '29 16 * * 1-5'  # 7:00 PM IST, Mon–Fri
   workflow_dispatch: {}
-
 jobs:
   run-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
       - name: Install dependencies
         run: npm ci
-
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
-
       - name: Run tests
         env:
           GREYTHR_BASE_URL: ${{ secrets.GREYTHR_BASE_URL }}
           GREYTHR_USER: ${{ secrets.GREYTHR_USER }}
           GREYTHR_PASS: ${{ secrets.GREYTHR_PASS }}
         run: npx playwright test
-
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
